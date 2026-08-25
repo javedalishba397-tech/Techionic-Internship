@@ -20,10 +20,11 @@
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>  
                 <a href="#order">Order Now</a>
+                <button id="darkModeToggle" class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
             </div>
         </div>
         <div class="hero-content">
-            <h1>Where <span>flavour</span> meets <span>tradition</span></h1>
+            <h1>Where flavour meets tradition</h1>
             <p>Seasonal, sustainable, and crafted with soul every plate tells a story.</p>
             <a href="#order" class="btn-primary">Reserve a Table</a>
         </div>
@@ -69,6 +70,7 @@
             </div>
         </div>
     </section>
+
     <section class="about" id="about">
         <div class="container">
             <div class="about-grid">
@@ -93,48 +95,44 @@
         </div>
     </section>
 
-<section class="contact" id="contact">
-    <div class="container">
-        <h2 class="section-title">Get in <span>Touch</span></h2>
-        <p class="section-sub">We'd love to hear from you drop us a message or visit us.</p>
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in <span>Touch</span></h2>
+            <p class="section-sub">We'd love to hear from you drop us a message or visit us.</p>
 
-        <div class="contact-info">
-            <div class="info-item">
-                <span class="info-icon"></span>
-                <h4>Address</h4>
-                <p>47 Market Street, Melbourne VIC 3000</p>
+            <div class="contact-info">
+                <div class="info-item">
+                    <h4>Address</h4>
+                    <p>47 Market Street, Melbourne VIC 3000</p>
+                </div>
+                <div class="info-item">
+                    <h4>Phone</h4>
+                    <p>(03) 9876 5432</p>
+                </div>
+                <div class="info-item">
+                    <h4>Email</h4>
+                    <p>hello@Restaurant.com</p>
+                </div>
+                <div class="info-item">
+                    <h4>Opening Hours</h4>
+                    <p>Wed – Sun: 5:00 PM – 11:00 PM</p>
+                </div>
             </div>
-            <div class="info-item">
-                <span class="info-icon"></span>
-                <h4>Phone</h4>
-                <p>(03) 9876 5432</p>
-            </div>
-            <div class="info-item">
-                <span class="info-icon"></span>
-                <h4>Email</h4>
-                <p>hello@Restaurant.com</p>
-            </div>
-            <div class="info-item">
-                <span class="info-icon"></span>
-                <h4>Opening Hours</h4>
-                <p>Wed – Sun: 5:00 PM to 11:00 PM</p>
-            </div>
+
+            <form class="contact-form" id="contactForm">
+                <input type="text" placeholder="Your Name" required />
+                <input type="email" placeholder="Your Email" required />
+                <textarea rows="4" placeholder="Your Message..."></textarea>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
         </div>
-
-        <form class="contact-form">
-            <input type="text" placeholder="Your Name" required />
-            <input type="email" placeholder="Your Email" required />
-            <textarea rows="4" placeholder="Your Message..."></textarea>
-            <button type="submit" class="btn-primary">Send Message</button>
-        </form>
-    </div>
-</section>
+    </section>
 
     <section class="order" id="order">
         <div class="container">
             <h2 class="section-title">Place Your <span>Order</span></h2>
             <p class="order-sub">Let us know what you're craving, and we'll have it ready.</p>
-            <form class="order-form">
+            <form class="order-form" id="orderForm">
                 <div class="form-row">
                     <input type="text" placeholder="Full Name" required />
                     <input type="email" placeholder="Email Address" required />
@@ -178,5 +176,6 @@
         </div>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
