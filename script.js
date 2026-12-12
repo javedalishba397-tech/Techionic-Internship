@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
 
     console.log('✅ JavaScript is loaded and ready!');
     const toggleBtn = document.getElementById('darkModeToggle');
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function() {
             toggleBtn.textContent = '☀️';
         }
 
-        toggleBtn.addEventListener('click', function() {
+        toggleBtn.addEventListener('click', function () {
             body.classList.toggle('dark-mode');
             if (body.classList.contains('dark-mode')) {
                 localStorage.setItem('darkMode', 'enabled');
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const contactConfirmDiv = document.getElementById('contactConfirmation');
 
     if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
+        contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
             console.log('📩 Contact form submitted!');
 
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const orderConfirmDiv = document.getElementById('orderConfirmation');
 
     if (orderForm) {
-        orderForm.addEventListener('submit', function(e) {
+        orderForm.addEventListener('submit', function (e) {
             e.preventDefault();
             console.log('📦 Order form submitted!');
 
@@ -104,33 +104,33 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (!apiSection) {
         console.log('ℹ️ API section not found. Adding one dynamically...');
-        
+
         const orderSection = document.querySelector('.order');
         if (orderSection) {
             apiSection = document.createElement('section');
             apiSection.className = 'api-section';
             apiSection.id = 'api';
-            
+
             const container = document.createElement('div');
             container.className = 'container';
-            
+
             container.innerHTML = `
                 <h2 class="section-title">Latest <span>Posts</span></h2>
                 <div id="postsContainer" class="posts-grid">
                     <p style="text-align:center; color:#6b5f53; grid-column:1/-1; padding:2rem 0;">⏳ Loading posts...</p>
                 </div>
             `;
-            
+
             apiSection.appendChild(container);
             orderSection.parentNode.insertBefore(apiSection, orderSection.nextSibling);
-            
+
             postsContainer = document.getElementById('postsContainer');
         }
     }
 
     if (postsContainer) {
         console.log('🔄 Auto-fetching posts from API...');
-        
+
         fetch('https://jsonplaceholder.typicode.com/posts?_limit=6')
             .then(response => {
                 if (!response.ok) throw new Error('Failed to fetch posts');
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 posts.forEach(post => {
                     const card = document.createElement('div');
-                    card.className = 'post-card'; 
+                    card.className = 'post-card';
                     card.innerHTML = `
                         <h3>${post.title}</h3>
                         <p>${post.body}</p>
@@ -151,13 +151,56 @@ document.addEventListener('DOMContentLoaded', function() {
                     postsContainer.appendChild(card);
                 });
             })
-            .catch(error => {
-                postsContainer.innerHTML = `<p style="text-align:center; color:#d32f2f; padding:2rem 0; grid-column:1/-1;">❌ Failed to load posts. Please refresh the page.</p>`;
-                console.error('API Error:', error);
-            });
+            .catch (error => {
+    postsContainer.innerHTML = `<p style="text-align:center; color:#d32f2f; padding:2rem 0; grid-column:1/-1;">❌ Failed to load posts. Please refresh the page.</p>`;
+    console.error('API Error:', error);
+              });
     }
+    const loginForm = document.getElementById('loginForm');
+    const loginMessage = document.getElementById('loginMessage');
 
-    console.log('All features are ready!');
-    console.log('Posts loaded automatically from JSONPlaceholder API!');
+    if (loginForm) {
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent page refresh
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Basic email format check
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            loginMessage.style.display = 'block'; // Show message container
 
-}); 
+            // Validation 1: Check if fields are empty
+            if (email === "" || password === "") {
+                loginMessage.style.color = '#d32f2f'; // Red color
+                loginMessage.textContent = '❌ Please fill in both Email and Password.';
+                return; 
+            }
+
+            // Validation 2: Email format check
+            if (!emailPattern.test(email)) {
+                loginMessage.style.color = '#d32f2f'; // Red color
+                loginMessage.textContent = '❌ Please enter a valid email address (e.g., name@example.com).';
+                return; 
+            }
+
+            // Validation 3: Password length check
+            if (password.length < 8) {
+                loginMessage.style.color = '#d32f2f'; // Red color
+                loginMessage.textContent = '❌ Password must be at least 8 characters long.';
+                return; 
+            }
+
+            // Success block
+            loginMessage.style.color = '#2d7d46'; // Green color
+            loginMessage.textContent = '✅ Login Successful!';
+            
+            loginForm.reset();
+            
+            setTimeout(() => {
+                loginMessage.style.display = 'none';
+            }, 4000);
+        });
+    }
+});

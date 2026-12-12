@@ -20,6 +20,7 @@
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>  
                 <a href="#order">Order Now</a>
+                <a href="#login">Login</a>
                 <button id="darkModeToggle" class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
             </div>
         </div>
@@ -143,6 +144,27 @@
                 </div>
                 <textarea rows="4" placeholder="Tell us what you'd like to order… (e.g. 2x Smash Burgers, 1x Harvest Bowl)"></textarea>
                 <button type="submit" class="btn-primary">Send Order</button>
+            </form>
+        </div>
+    </section>
+
+        <!-- Login Section -->
+    <section class="login-section" id="login">
+        <div class="container">
+            <h2 class="section-title">Member <span>Login</span></h2>
+            <p class="section-sub">Sign in to your account.</p>
+            
+            <form class="login-form" id="loginForm">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required />
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required />
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+                <p id="loginMessage" class="login-message"></p>
             </form>
         </div>
     </section>
