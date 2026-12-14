@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Restaurant</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- Navbar -->
+    <section class="hero" style="min-height: auto; padding-bottom: 20px;">
+        <div class="nav">
+            <div class="logo">
+                <img src="logo.png" alt="My Restaurant Logo" />
+            </div>
+            
+            <!-- Mobile Menu Icon -->
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <!-- Nav Links -->
+            <div class="buttons" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#menu">Menu</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#contact">Contact</a>
+                <a href="index.html#order">Order Now</a>
+                <button id="darkModeToggle" class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Form Section -->
+    <section class="login-section" id="login">
+        <div class="container">
+            <h2 class="section-title">Member <span>Login</span></h2>
+            <p class="section-sub">Sign in to your account.</p>
+
+            <form class="login-form" id="loginForm">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required />
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required />
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+                <p id="loginMessage" class="login-message"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="border:none; padding-top:0;">
+                <p>&copy; 2026 Restaurant. Crafted with care.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

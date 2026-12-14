@@ -1,14 +1,14 @@
 document.addEventListener('DOMContentLoaded', function () {
 
     console.log('✅ JavaScript is loaded and ready!');
+
+    // ==========================================
+    // 1. DARK MODE LOGIC
+    // ==========================================
     const toggleBtn = document.getElementById('darkModeToggle');
     const body = document.body;
 
-    if (!toggleBtn) {
-        console.error('❌ Dark mode button not found!');
-    } else {
-        console.log('✅ Dark mode button found!');
-
+    if (toggleBtn) {
         if (localStorage.getItem('darkMode') === 'enabled') {
             body.classList.add('dark-mode');
             toggleBtn.textContent = '☀️';
@@ -26,85 +26,106 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    const contactForm = document.getElementById('contactForm');
-    const contactConfirm = document.getElementById('contactConfirmation');
+    // ==========================================
+    // 2. MOBILE MENU TOGGLE LOGIC (FULL SCREEN)
+    // ==========================================
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
 
-    if (!contactConfirm && contactForm) {
-        const newConfirm = document.createElement('div');
-        newConfirm.id = 'contactConfirmation';
-        newConfirm.className = 'confirmation-message';
-        newConfirm.style.display = 'none';
-        contactForm.appendChild(newConfirm);
+    if (mobileMenu && navLinks) {
+        // 1. Open/Close menu when clicking hamburger icon
+        mobileMenu.addEventListener('click', function () {
+            navLinks.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // 2. CLOSE MENU WHEN A LINK IS CLICKED
+        const allMenuLinks = document.querySelectorAll('#nav-links a');
+
+        allMenuLinks.forEach(link => {
+            link.addEventListener('click', function () {
+                // Remove active class from menu and icon to close it
+                navLinks.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
     }
 
-    const contactConfirmDiv = document.getElementById('contactConfirmation');
+    // ==========================================
+    // 3. CONTACT FORM LOGIC
+    // ==========================================
+    const contactForm = document.getElementById('contactForm');
 
     if (contactForm) {
+        let contactConfirmDiv = document.getElementById('contactConfirmation');
+        if (!contactConfirmDiv) {
+            contactConfirmDiv = document.createElement('div');
+            contactConfirmDiv.id = 'contactConfirmation';
+            contactConfirmDiv.className = 'confirmation-message';
+            contactConfirmDiv.style.display = 'none';
+            contactForm.appendChild(contactConfirmDiv);
+        }
+
         contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
             console.log('📩 Contact form submitted!');
 
-            if (contactConfirmDiv) {
-                contactConfirmDiv.textContent = '✅ Thank you! Your message has been sent. We\'ll get back to you soon.';
-                contactConfirmDiv.style.display = 'block';
-                contactConfirmDiv.style.backgroundColor = '#e8f5e9';
-                contactConfirmDiv.style.color = '#2d7d46';
-                contactConfirmDiv.style.padding = '1rem';
-                contactConfirmDiv.style.borderRadius = '12px';
-                contactConfirmDiv.style.border = '1px solid #a5d6a7';
-            }
+            contactConfirmDiv.textContent = '✅ Thank you! Your message has been sent.';
+            contactConfirmDiv.style.display = 'block';
+            contactConfirmDiv.style.backgroundColor = '#e8f5e9';
+            contactConfirmDiv.style.color = '#2d7d46';
+            contactConfirmDiv.style.padding = '1rem';
+            contactConfirmDiv.style.borderRadius = '12px';
+            contactConfirmDiv.style.border = '1px solid #a5d6a7';
 
             setTimeout(() => {
                 contactForm.reset();
-                if (contactConfirmDiv) {
-                    contactConfirmDiv.style.display = 'none';
-                }
+                contactConfirmDiv.style.display = 'none';
             }, 4000);
         });
     }
+
+    // ==========================================
+    // 4. ORDER FORM LOGIC
+    // ==========================================
     const orderForm = document.getElementById('orderForm');
-    const orderConfirm = document.getElementById('orderConfirmation');
-
-    if (!orderConfirm && orderForm) {
-        const newConfirm = document.createElement('div');
-        newConfirm.id = 'orderConfirmation';
-        newConfirm.className = 'confirmation-message';
-        newConfirm.style.display = 'none';
-        orderForm.appendChild(newConfirm);
-    }
-
-    const orderConfirmDiv = document.getElementById('orderConfirmation');
 
     if (orderForm) {
+        let orderConfirmDiv = document.getElementById('orderConfirmation');
+        if (!orderConfirmDiv) {
+            orderConfirmDiv = document.createElement('div');
+            orderConfirmDiv.id = 'orderConfirmation';
+            orderConfirmDiv.className = 'confirmation-message';
+            orderConfirmDiv.style.display = 'none';
+            orderForm.appendChild(orderConfirmDiv);
+        }
+
         orderForm.addEventListener('submit', function (e) {
             e.preventDefault();
             console.log('📦 Order form submitted!');
 
-            if (orderConfirmDiv) {
-                orderConfirmDiv.textContent = '✅ Order placed! We\'ll have it ready for you at your chosen pickup time.';
-                orderConfirmDiv.style.display = 'block';
-                orderConfirmDiv.style.backgroundColor = '#e8f5e9';
-                orderConfirmDiv.style.color = '#2d7d46';
-                orderConfirmDiv.style.padding = '1rem';
-                orderConfirmDiv.style.borderRadius = '12px';
-                orderConfirmDiv.style.border = '1px solid #a5d6a7';
-            }
+            orderConfirmDiv.textContent = '✅ Order placed! We\'ll have it ready for you.';
+            orderConfirmDiv.style.display = 'block';
+            orderConfirmDiv.style.backgroundColor = '#e8f5e9';
+            orderConfirmDiv.style.color = '#2d7d46';
+            orderConfirmDiv.style.padding = '1rem';
+            orderConfirmDiv.style.borderRadius = '12px';
+            orderConfirmDiv.style.border = '1px solid #a5d6a7';
 
             setTimeout(() => {
                 orderForm.reset();
-                if (orderConfirmDiv) {
-                    orderConfirmDiv.style.display = 'none';
-                }
+                orderConfirmDiv.style.display = 'none';
             }, 4000);
         });
     }
 
+    // ==========================================
+    // 5. API FETCH LOGIC (Latest Posts)
+    // ==========================================
     let apiSection = document.querySelector('.api-section');
     let postsContainer = document.getElementById('postsContainer');
 
     if (!apiSection) {
-        console.log('ℹ️ API section not found. Adding one dynamically...');
-
         const orderSection = document.querySelector('.order');
         if (orderSection) {
             apiSection = document.createElement('section');
@@ -123,23 +144,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
             apiSection.appendChild(container);
             orderSection.parentNode.insertBefore(apiSection, orderSection.nextSibling);
-
             postsContainer = document.getElementById('postsContainer');
         }
     }
 
     if (postsContainer) {
-        console.log('🔄 Auto-fetching posts from API...');
-
         fetch('https://jsonplaceholder.typicode.com/posts?_limit=6')
             .then(response => {
                 if (!response.ok) throw new Error('Failed to fetch posts');
                 return response.json();
             })
             .then(posts => {
-                console.log(`✅ Successfully fetched ${posts.length} posts automatically!`);
                 postsContainer.innerHTML = '';
-
                 posts.forEach(post => {
                     const card = document.createElement('div');
                     card.className = 'post-card';
@@ -151,56 +167,67 @@ document.addEventListener('DOMContentLoaded', function () {
                     postsContainer.appendChild(card);
                 });
             })
-            .catch (error => {
-    postsContainer.innerHTML = `<p style="text-align:center; color:#d32f2f; padding:2rem 0; grid-column:1/-1;">❌ Failed to load posts. Please refresh the page.</p>`;
-    console.error('API Error:', error);
-              });
+            .catch(error => {
+                postsContainer.innerHTML = `<p style="text-align:center; color:#d32f2f; padding:2rem 0; grid-column:1/-1;">❌ Failed to load posts. Please refresh the page.</p>`;
+                console.error('API Error:', error);
+            });
     }
+
+    // ==========================================
+    // 6. LOGIN FORM VALIDATION LOGIC
+    // ==========================================
     const loginForm = document.getElementById('loginForm');
     const loginMessage = document.getElementById('loginMessage');
 
-    if (loginForm) {
-        loginForm.addEventListener('submit', function(e) {
-            e.preventDefault(); // Prevent page refresh
-            
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            
-            // Basic email format check
+    if (loginForm && loginMessage) {
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+
+        if (emailInput && passwordInput) {
+            emailInput.addEventListener('input', function () {
+                loginMessage.style.display = 'none';
+            });
+            passwordInput.addEventListener('input', function () {
+                loginMessage.style.display = 'none';
+            });
+        }
+
+        loginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const email = emailInput.value;
+            const password = passwordInput.value;
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            
-            loginMessage.style.display = 'block'; // Show message container
 
-            // Validation 1: Check if fields are empty
+            loginMessage.style.display = 'block';
+
             if (email === "" || password === "") {
-                loginMessage.style.color = '#d32f2f'; // Red color
+                loginMessage.style.color = '#d32f2f';
                 loginMessage.textContent = '❌ Please fill in both Email and Password.';
-                return; 
+                return;
             }
 
-            // Validation 2: Email format check
             if (!emailPattern.test(email)) {
-                loginMessage.style.color = '#d32f2f'; // Red color
-                loginMessage.textContent = '❌ Please enter a valid email address (e.g., name@example.com).';
-                return; 
+                loginMessage.style.color = '#d32f2f';
+                loginMessage.textContent = '❌ Please enter a valid email address.';
+                return;
             }
 
-            // Validation 3: Password length check
             if (password.length < 8) {
-                loginMessage.style.color = '#d32f2f'; // Red color
+                loginMessage.style.color = '#d32f2f';
                 loginMessage.textContent = '❌ Password must be at least 8 characters long.';
-                return; 
+                return;
             }
 
-            // Success block
-            loginMessage.style.color = '#2d7d46'; // Green color
-            loginMessage.textContent = '✅ Login Successful!';
-            
+            loginMessage.style.color = '#2d7d46';
+            loginMessage.textContent = '✅ Login Successful! (Frontend Demo)';
+
             loginForm.reset();
-            
+
             setTimeout(() => {
                 loginMessage.style.display = 'none';
             }, 4000);
         });
     }
+
 });
