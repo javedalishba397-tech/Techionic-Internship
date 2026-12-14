@@ -27,24 +27,22 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // ==========================================
-    // 2. MOBILE MENU TOGGLE LOGIC (FULL SCREEN)
+    // 2. MOBILE MENU TOGGLE LOGIC
     // ==========================================
     const mobileMenu = document.getElementById('mobile-menu');
     const navLinks = document.getElementById('nav-links');
 
     if (mobileMenu && navLinks) {
-        // 1. Open/Close menu when clicking hamburger icon
-        mobileMenu.addEventListener('click', function () {
+        // Icon click par menu open/close
+        mobileMenu.addEventListener('click', function() {
             navLinks.classList.toggle('active');
-            mobileMenu.classList.toggle('active');
+            mobileMenu.classList.toggle('active'); 
         });
 
-        // 2. CLOSE MENU WHEN A LINK IS CLICKED
+        // Link click par menu automatically band ho jaye
         const allMenuLinks = document.querySelectorAll('#nav-links a');
-
         allMenuLinks.forEach(link => {
-            link.addEventListener('click', function () {
-                // Remove active class from menu and icon to close it
+            link.addEventListener('click', function() {
                 navLinks.classList.remove('active');
                 mobileMenu.classList.remove('active');
             });
@@ -55,7 +53,6 @@ document.addEventListener('DOMContentLoaded', function () {
     // 3. CONTACT FORM LOGIC
     // ==========================================
     const contactForm = document.getElementById('contactForm');
-
     if (contactForm) {
         let contactConfirmDiv = document.getElementById('contactConfirmation');
         if (!contactConfirmDiv) {
@@ -68,8 +65,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            console.log('📩 Contact form submitted!');
-
             contactConfirmDiv.textContent = '✅ Thank you! Your message has been sent.';
             contactConfirmDiv.style.display = 'block';
             contactConfirmDiv.style.backgroundColor = '#e8f5e9';
@@ -89,7 +84,6 @@ document.addEventListener('DOMContentLoaded', function () {
     // 4. ORDER FORM LOGIC
     // ==========================================
     const orderForm = document.getElementById('orderForm');
-
     if (orderForm) {
         let orderConfirmDiv = document.getElementById('orderConfirmation');
         if (!orderConfirmDiv) {
@@ -102,8 +96,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         orderForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            console.log('📦 Order form submitted!');
-
             orderConfirmDiv.textContent = '✅ Order placed! We\'ll have it ready for you.';
             orderConfirmDiv.style.display = 'block';
             orderConfirmDiv.style.backgroundColor = '#e8f5e9';
@@ -131,17 +123,14 @@ document.addEventListener('DOMContentLoaded', function () {
             apiSection = document.createElement('section');
             apiSection.className = 'api-section';
             apiSection.id = 'api';
-
             const container = document.createElement('div');
             container.className = 'container';
-
             container.innerHTML = `
                 <h2 class="section-title">Latest <span>Posts</span></h2>
                 <div id="postsContainer" class="posts-grid">
                     <p style="text-align:center; color:#6b5f53; grid-column:1/-1; padding:2rem 0;">⏳ Loading posts...</p>
                 </div>
             `;
-
             apiSection.appendChild(container);
             orderSection.parentNode.insertBefore(apiSection, orderSection.nextSibling);
             postsContainer = document.getElementById('postsContainer');
@@ -169,7 +158,6 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .catch(error => {
                 postsContainer.innerHTML = `<p style="text-align:center; color:#d32f2f; padding:2rem 0; grid-column:1/-1;">❌ Failed to load posts. Please refresh the page.</p>`;
-                console.error('API Error:', error);
             });
     }
 
@@ -193,13 +181,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         loginForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-
+            e.preventDefault(); 
             const email = emailInput.value;
             const password = passwordInput.value;
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-            loginMessage.style.display = 'block';
+            loginMessage.style.display = 'block'; 
 
             if (email === "" || password === "") {
                 loginMessage.style.color = '#d32f2f';
@@ -220,8 +207,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             loginMessage.style.color = '#2d7d46';
-            loginMessage.textContent = '✅ Login Successful!';
-
+            loginMessage.textContent = '✅ Login Successful! (Frontend Demo)';
             loginForm.reset();
 
             setTimeout(() => {
@@ -229,5 +215,4 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 4000);
         });
     }
-
 });
