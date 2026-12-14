@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             loginMessage.style.color = '#2d7d46';
-            loginMessage.textContent = '✅ Login Successful! (Frontend Demo)';
+            loginMessage.textContent = '✅ Login Successful!';
             loginForm.reset();
 
             setTimeout(() => {
